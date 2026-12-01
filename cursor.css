@@ -1,0 +1,24 @@
+.custom-cursor { position: fixed; z-index: 110; inset: 0; display: none; opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+.custom-cursor.is-visible { opacity: 1; }
+.custom-cursor:not(.is-visible) .custom-cursor__orbit { animation-play-state: paused; }
+.custom-cursor__trail, .custom-cursor__orbit, .custom-cursor__ring, .custom-cursor__dot { position: absolute; top: 0; left: 0; display: block; border-radius: 50%; pointer-events: none; will-change: transform; }
+.custom-cursor__trail { width: 58px; aspect-ratio: 1; background: radial-gradient(circle, #a8ded538 0%, #0a7d7716 48%, transparent 72%); filter: blur(3px); transform: translate3d(var(--cursor-trail-x, -100px), var(--cursor-trail-y, -100px), 0) translate(-50%, -50%); }
+.custom-cursor__orbit { width: 42px; height: 28px; border: 1px dashed #a8ded580; box-shadow: 0 0 18px #0a7d773d; animation: custom-cursor-spin 8s linear infinite; transform: translate3d(var(--cursor-orbit-x, -100px), var(--cursor-orbit-y, -100px), 0) translate(-50%, -50%); }
+.custom-cursor__orbit::after { position: absolute; top: -3px; left: 50%; width: 5px; aspect-ratio: 1; border-radius: 50%; background: #56b8a9; box-shadow: 0 0 9px #56b8a9; content: ""; transform: translateX(-50%); }
+.custom-cursor__ring { width: 24px; aspect-ratio: 1; border: 1px solid #d8eee8cf; box-shadow: 0 0 12px #a8ded560, inset 0 0 8px #a8ded520; transform: translate3d(var(--cursor-ring-x, -100px), var(--cursor-ring-y, -100px), 0) translate(-50%, -50%); transition: width .2s ease, background .2s ease, transform .2s ease; }
+.custom-cursor__dot { width: 4px; aspect-ratio: 1; background: #fff; box-shadow: 0 0 10px 3px #a8ded5b3; transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%); }
+.custom-cursor.is-pressed .custom-cursor__ring { width: 17px; background: #a8ded538; transform: translate3d(var(--cursor-ring-x, -100px), var(--cursor-ring-y, -100px), 0) translate(-50%, -50%) scale(.82); }
+
+@keyframes custom-cursor-spin {
+  to { transform: translate3d(var(--cursor-orbit-x, -100px), var(--cursor-orbit-y, -100px), 0) translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor { display: block; }
+  body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor { display: none !important; }
+  body.has-custom-cursor, body.has-custom-cursor * { cursor: auto !important; }
+}
