@@ -176,6 +176,13 @@ h1, h2, h3, p { margin-top: 0; }
 .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .skill-chips span { font-size: 9px; }
 .about-link { margin-top: 29px; }
+.profile-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 68px; padding-top: 30px; border-top: 1px solid var(--line); }
+.profile-record { min-width: 0; }
+.profile-record > .eyebrow { margin-bottom: 12px; color: var(--muted); font-size: 9px; }
+.profile-record h3 { margin-bottom: 9px; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -.045em; line-height: 1.25; }
+.profile-meta { margin-bottom: 8px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.profile-highlights { margin: 15px 0 0; padding-left: 18px; color: #696c63; font-size: 12px; line-height: 1.75; }
+.profile-highlights li + li { margin-top: 7px; }
 
 .certifications-section { border-top: 1px solid var(--line); }
 .certificate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -197,6 +204,7 @@ h1, h2, h3, p { margin-top: 0; }
 .certificate-action { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; }
 .certificate-action span { color: var(--accent); transition: transform .2s; }
 .certificate-action:hover span { transform: translate(3px, -3px); }
+.credential-note { max-width: 860px; margin: 26px 0 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
 
 .approach-section { background: #eaf1ef; }
 .approach-section .section-heading { margin-bottom: 45px; }
@@ -329,6 +337,8 @@ h1, h2, h3, p { margin-top: 0; }
   .about-manifesto p { max-width: 350px; font-size: 34px; }
   .about-copy { padding-top: 0; }
   .about-copy .about-lead { font-size: 18px; }
+  .profile-details { grid-template-columns: 1fr; gap: 28px; margin-top: 42px; padding-top: 25px; }
+  .profile-record h3 { font-size: 20px; }
   .certificate-grid { grid-template-columns: 1fr; gap: 13px; }
   .certificate-card { padding: 19px; }
   .certificate-content { min-height: 136px; gap: 15px; }
